@@ -10,7 +10,7 @@ exception_unhandled_handler(function(_error){
 	_errorMessage += "```\r\n" + _error.script + "\r\n```\r\n";
 	_errorMessage += "Error\r\n"
 	_errorMessage += "```\r\n" + _error.longMessage + "\r\n```\r\n";
-	obj_controller.errorBot.messageSend(errorChannelId, _errorMessage);		
+	errorLoggingBot.messageSend(errorChannelId, _errorMessage);		
 });
 ```
 # `discordBot(botToken, applicationId, [useGatewayEvents])`
