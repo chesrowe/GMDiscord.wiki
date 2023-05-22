@@ -1,0 +1,421 @@
+# Basics
+## Introduction
+Almost all interaction is done via a `discordBot()` struct. Here is an example of a simple error logging bot that sends exceptions to a channel in a Discord sever:
+```gml
+errorLoggingBot = new discordBot(errorBotToken, errorbotApplicationId);
+
+exception_unhandled_handler(function(_error){
+	var _errorMessage = "";
+	_errorMessage += "**Exception!**\r\n"
+	_errorMessage += "Where\r\n"
+	_errorMessage += "```\r\n" + _error.script + "\r\n```\r\n";
+	_errorMessage += "Error\r\n"
+	_errorMessage += "```\r\n" + _error.longMessage + "\r\n```\r\n";
+	obj_controller.errorBot.messageSend(errorChannelId, _errorMessage);		
+});
+```
+# `discordBot(botToken, applicationId, [useGatewayEvents])`
+## Methods
+
+### `.messageSend(channelId, [content], [callback], [components], [embeds], [stickerIds], [files])`
+
+Sends a message to the given Discord channel. The message must include at least one of the following: message content, components, embeds, stickerIds, or files.
+
+#### Parameters
+
+- `channelId`: The id of the channel that the message is being sent to
+- `content`: The Message you want to send (Up to 2000 characters). Default: N/A
+- `callback`: The function to execute for the request's response. Default: -1
+- `components`: Array of message component structs to include with the message. Default: -1
+- `embeds`: Array of embed structs, up to 10 rich embeds (up to 6000 characters). Default: -1
+- `stickerIds`: Array of snowflakes, IDs of up to 3 stickers in the server to send in the message. Default: -1
+- `files`: Array of discordFile structs to send in the message. Default: N/A
+- `tts`: Whether the message content is text-to-speech. Default: N/A
+
+### `.messageEdit(channelId, messageId, [content], [callback], [components], [embeds], [attachments], [files])`
+
+Edits a message in the given Discord channel. The edit must include at least one of the following: message content, components, embeds, attachments, or files.
+
+#### Parameters
+
+- `channelId`: The id of the channel where the message is located
+- `messageId`: The id of the message to be edited
+- `content`: The new message content (Up to 2000 characters). Default: N/A
+- `callback`: The function to execute for the request's response. Default: -1
+- `components`: Array of message component structs to include with the message. Default: -1
+- `embeds`: Array of embed structs, up to 10 rich embeds (up to 6000 characters). Default: -1
+- `attachments`: Array of existing attachment objects to keep. Default: -1
+- `files`: Array of discordFile structs to send in the message. Default: N/A
+
+### `.messageDelete(channelId, messageId, [callback])`
+
+Deletes a message from the given Discord channel.
+
+#### Parameters
+
+- `channelId`: The id of the channel that the message is being deleted from.
+- `messageId`: The id of the message to delete.
+- `callback`: The function to execute for the request's response. Default: -1.
+
+#### Example
+
+```gml
+// Define the ID of the channel and the message to delete
+var _channelId = "1234567890";
+var _messageId = "0987654321";
+
+// Define the callback function to handle the response
+var _callback = function() {
+    var _requestResponse = async_load[? "result"];
+    show_debug_message(_requestResponse );
+};
+
+// Call the method
+myBot.messageDelete(_channelId, _messageId, _callback);
+```
+
+### `.messageDeleteBulk(channelId, messages, [callback])`
+
+Deletes multiple messages in a single request from the given Discord channel.
+
+#### Parameters
+
+- `channelId`: The id of the channel containing the messages to be deleted.
+- `messages`: Array of message IDs to be deleted.
+- `callback`: The function to execute for the request's response. Default: -1.
+
+#### Example
+
+```gml
+// Define the ID of the channel and the messages to delete
+var _channelId = "1234567890";
+var _messages = ["0987654321", "1122334455", "6677889900"];
+
+// Define the callback function to handle the response
+var _callback = function() {
+    var _requestResponse = async_load[? "result"];
+    show_debug_message(_requestResponse );
+};
+
+// Call the method
+myBot.messageDeleteBulk(_channelId, _messages, _callback);
+```
+
+### `.messageGet(channelId, messageId, [callback])`
+
+Retrieves a specific message in the given Discord channel.
+
+#### Parameters
+
+- `channelId`: The id of the channel that the message is in.
+- `messageId`: The id of the message you want to get.
+- `callback`: The function to execute for the request's response. Default: -1.
+
+#### Example
+
+```gml
+// Define the ID of the channel and the message to retrieve
+var _channelId = "1234567890";
+var _messageId = "0987654321";
+
+// Define the callback function to handle the response
+var _callback = function() {
+    var _requestResponse = async_load[? "result"];
+    show_debug_message(_requestResponse);
+};
+
+// Call the method
+myBot.messageGet(_channelId, _messageId, _callback);
+```
+
+### `.messageGetBulk(channelId, [limit], [callback])`
+
+Fetches multiple messages in the given Discord channel.
+
+#### Parameters
+
+- `channelId`: The id of the channel from which to fetch the messages.
+- `limit`: The number of messages to fetch (between 1 and 100). Default: 50.
+- `callback`: The function to execute for the request's response. Default: -1.
+
+#### Example
+
+```gml
+// Define the ID of the channel and the number of messages to retrieve
+var _channelId = "1234567890";
+var _limit = 10;
+
+// Define the callback function to handle the response
+// This callback will output the last 10 messages from the given channel
+var _callback = function() {
+    var _requestResponse = async_load[? "result"]
+    var _responseData = json_parse(_requestResponse);
+
+    for (var i = 0; i < array_length(_responseData ); i++) {
+        show_debug_message("Message: " + string(_responseData[i].content));
+    }
+};
+
+// Call the method
+myBot.messageGetBulk(_channelId, _limit, _callback);
+```
+
+### `.messageGetPinned(channelId, [callback])`
+
+Retrieves all pinned messages in the given Discord channel.
+
+#### Parameters
+
+- `channelId`: The id of the channel from which the pinned messages are being retrieved.
+- `callback`: The function to execute for the request's response. Default: -1.
+
+#### Example
+
+```gml
+// Define the ID of the channel
+var _channelId = "1234567890";
+
+// Define the callback function to handle the response
+// This callback will output all the pinned messages from the given channel
+var _callback = function() {
+    var _requestResponse = async_load[? "result"]
+    var _responseData = json_parse(_requestResponse);
+
+    for (var i = 0; i < array_length(_responseData ); i++) {
+        show_debug_message("Pinned Message: " + string(_responseData[i].content));
+    }
+};
+
+// Call the method
+myBot.messageGetPinned(_channelId, _callback);
+```
+
+### `.messagePin(channelId, messageId, [callback])`
+
+Pins a specific message in the given Discord channel.
+
+#### Parameters
+
+- `channelId`: The id of the channel where the message is located.
+- `messageId`: The id of the message to pin.
+- `callback`: The function to execute for the request's response. Default: -1.
+
+#### Example
+
+```gml
+// Define the ID of the channel and the message to pin
+var _channelId = "1234567890";
+var _messageId = "0987654321";
+
+// Define the callback function to handle the response
+// This callback will confirm that the message has been pinned
+var _callback = function() {
+    show_debug_message("Message pinned successfully.");
+};
+
+// Call the method
+myBot.messagePin(_channelId, _messageId, _callback);
+```
+### `.messageUnpin(channelId, messageId, [callback])`
+
+Unpins a specific message from the given Discord channel.
+
+#### Parameters
+
+- `channelId`: The id of the channel that the message is being unpinned from.
+- `messageId`: The id of the message to unpin.
+- `callback`: The function to execute for the request's response. Default: -1.
+
+#### Example
+
+```gml
+// Define the ID of the channel and the message to unpin
+var _channelId = "1234567890";
+var _messageId = "0987654321";
+
+// Define the callback function to handle the response
+// This callback will confirm that the message has been unpinned
+var _callback = function() {
+    show_debug_message("Message unpinned successfully.");
+};
+
+// Call the method
+myBot.messageUnpin(_channelId, _messageId, _callback);
+```
+
+### `.messageCrosspost(channelId, messageId, [callback])`
+
+Crossposts a specific message from a News Channel to all following channels.
+
+#### Parameters
+
+- `channelId`: The id of the channel that the message is being crossposted from.
+- `messageId`: The id of the message to crosspost.
+- `callback`: The function to execute for the request's response. Default: -1.
+
+#### Example
+
+```gml
+// Define the ID of the channel and the message to crosspost
+var _channelId = "1234567890";
+var _messageId = "0987654321";
+
+// Define the callback function to handle the response
+// This callback will confirm that the message has been crossposted
+var _callback = function() {
+    show_debug_message("Message crossposted successfully.");
+};
+
+// Call the method
+myBot.messageCrosspost(_channelId, _messageId, _callback);
+```
+### `.messageReactionCreate(channelId, messageId, emoji, [callback])`
+
+Adds a reaction to a specific message in the given Discord channel.
+
+#### Parameters
+
+- `channelId`: The id of the channel that contains the message.
+- `messageId`: The id of the message to add the reaction to.
+- `emoji`: The emoji to use for the reaction.
+- `callback`: The function to execute for the request's response. Default: -1.
+
+#### Example
+
+```gml
+// Define the ID of the channel, the message, and the emoji for the reaction
+var _channelId = "1234567890";
+var _messageId = "0987654321";
+var _emoji = "😀";
+
+// Define the callback function to handle the response
+// This callback will confirm that the reaction has been added
+var _callback = function() {
+    show_debug_message("Reaction added successfully.");
+};
+
+// Call the method
+myBot.messageReactionCreate(_channelId, _messageId, _emoji, _callback);
+```
+### `.messageReactionDelete(channelId, messageId, emoji, [callback])`
+
+Deletes a reaction from a specific message in the given Discord channel.
+
+#### Parameters
+
+- `channelId`: The id of the channel that contains the message.
+- `messageId`: The id of the message to remove the reaction from.
+- `emoji`: The emoji to remove.
+- `callback`: The function to execute for the request's response. Default: -1.
+
+#### Example
+
+```gml
+// Define the ID of the channel, the message, and the emoji for the reaction to remove
+var _channelId = "1234567890";
+var _messageId = "0987654321";
+var _emoji = "😀";  
+
+// Define the callback function to handle the response
+// This callback will confirm that the reaction has been removed
+var _callback = function() {
+    var _response = async_load[? "result"];
+    if (!discord_response_is_error(_response)){ 
+        show_debug_message("Reaction removed successfully.");
+    }else{
+        show_debug_message(_response);        
+    }    
+};
+
+// Call the method
+myBot.messageReactionDelete(_channelId, _messageId, _emoji, _callback);
+```
+
+### `.messageReactionsDeleteAll(channelId, messageId, [callback])`
+
+Deletes all reactions from a specific message in the given Discord channel.
+
+#### Parameters
+
+- `channelId`: The id of the channel that contains the message.
+- `messageId`: The id of the message to remove all reactions from.
+- `callback`: The function to execute for the request's response. Default: -1.
+
+#### Example
+
+```gml
+// Define the ID of the channel and the message
+var _channelId = "1234567890";
+var _messageId = "0987654321";
+
+// Define the callback function to handle the response
+// This callback will confirm that all reactions have been removed
+var _callback = function() {
+    var _response = async_load[? "result"];
+    if (!discord_response_is_error(_response)){ 
+        show_debug_message("All reactions removed successfully.");
+    }else{
+        show_debug_message(_response);        
+    } 
+};
+
+// Call the method
+myBot.messageReactionsDeleteAll(_channelId, _messageId, _callback);
+```
+### `.userGet(userId, [callback])`
+
+Retrieves a user object for the specified user ID.
+
+#### Parameters
+
+- `userId`: The id of the user you want to get.
+- `callback`: The function to execute for the request's response. Default: -1.
+
+#### Example
+
+```gml
+// Define the ID of the user
+var _userId = "1234567890";
+
+// Define the callback function to handle the response
+// This callback will display the user's username and discriminator
+var _callback = function() {
+    var _requestResponse = async_load[? "result"]
+    var _responseData = json_parse(_requestResponse);
+    var _username = _responseData.username;
+    var _discriminator = _responseData.discriminator;
+    
+    show_debug_message("User: " + _username + "#" + _discriminator);
+};
+
+// Call the method
+myBot.userGet(_userId, _callback);
+```
+### `.DMCreate(recipientId, [callback])`
+
+Opens a direct message channel with a specific user.
+
+#### Parameters
+
+- `recipientId`: The id of the user to open a direct message with.
+- `callback`: The function to execute for the request's response. Default: -1.
+
+#### Example
+
+```gml
+// Define the ID of the user
+var _recipientId = "1234567890";
+
+// Define the callback function to handle the response
+// This callback will display the id of the DM channel
+var _callback = function() {
+    var _requestResponse = async_load[? "result"]
+    var _responseData = json_parse(_requestResponse);
+    var _channelId = _responseData.id;
+    
+    show_debug_message("DM Channel ID: " + _channelId);
+};
+
+// Call the method
+myBot.DMCreate(_recipientId, _callback);
+```
