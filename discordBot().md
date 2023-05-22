@@ -1,4 +1,3 @@
-# Basics
 ## Introduction
 Almost all interaction is done via a `discordBot()` struct. Here is an example of a simple error logging bot that sends exceptions to a channel in a Discord sever:
 ```gml
