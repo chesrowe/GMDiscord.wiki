@@ -22,7 +22,7 @@ exception_unhandled_handler(function(_error){
 - `[useGatewayEvents]`: Whether or not this bot should connect to the [Discord gateway](https://discord.com/developers/docs/topics/gateway-events#gateway-events) and listen for events. This is the only way to handle [interactions](https://discord.com/developers/docs/interactions/receiving-and-responding#interactions) from Discord. For information on how to listen for events and respond to them, see: [Handling gateway events](https://github.com/chesrowe/GMDiscord/wiki/Handling-gateway-events)
 ## Methods
 
-### `.messageSend(channelId, [content], [callback], [components], [embeds], [stickerIds], [files])`
+### `.messageSend(channelId, [content], [callback], [components], [embeds], [stickerIds], [files], [tts])`
 
 Sends a message to the given Discord channel. The message must include at least one of the following: message content, components, embeds, stickerIds, or files.
 
