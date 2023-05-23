@@ -440,3 +440,70 @@ var _callback = function() {
 // Call the method
 myBot.DMCreate(_recipientId, _callback);
 ```
+
+### `.channelCreate(guildId, channelData, [callback])`
+
+Creates a new guild channel.
+
+#### Parameters
+
+- `guildId`: The id of the guild to create the channel in.
+- `channelData`: The data for the new channel, a struct for now.
+- `callback`: The function to execute for the request's response. Default: -1.
+
+#### Example
+
+```gml
+// Define the ID of the guild and the channel data
+var _guildId = "1234567890";
+var _channelData = {
+    name: "my-new-channel",
+    type: 0, // This is for a text channel. Use 2 for a voice channel, 4 for a category, etc.
+    topic: "A topic for the new channel",
+    rate_limit_per_user: 5 // This is the slow mode delay in seconds. It must be between 0 and 21600.
+};
+```
+
+### `.channelDelete(channelId, [callback])`
+
+Deletes a specific channel in the server.
+
+#### Parameters
+
+- `channelId`: The id of the channel you want to delete.
+- `callback`: The function to execute for the request's response. Default: -1.
+
+#### Example
+
+```gml
+// Define the ID of the channel to delete
+var _channelId = "1234567890";
+
+// Define the callback function to handle the response
+// This callback will confirm that the channel has been deleted
+var _callback = function() {
+    var _response = async_load[? "result"];
+    if (!discord_response_is_error(_response)){ 
+        show_debug_message("Channel deleted successfully.");
+    }else{
+        show_debug_message(_response);        
+    }    
+};
+
+// Call the method
+myBot.channelDelete(_channelId, _callback);
+
+
+// Define the callback function to handle the response
+// This callback will display the ID of the newly created channel
+var _callback = function() {
+    var _requestResponse = async_load[? "result"]
+    var _responseData = json_parse(_requestResponse);
+    var _channelId = _responseData.id;
+    
+    show_debug_message("New Channel ID: " + _channelId);
+};
+
+// Call the method
+myBot.channelCreate(_guildId, _channelData, _callback);
+```
