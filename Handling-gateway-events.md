@@ -34,7 +34,7 @@ Here is taking the previous example one more step
 myBot.gatewayEventCallbacks[$ "MESSAGE_CREATE"] = function(){
     var _event = discord_gateway_event_parse();
     var _messageData = _event.d;
-    show_debug_message("New message: " + string(_messageData .content));
+    show_debug_message("New message: " + string(_messageData.content));
 }
 ```
 
