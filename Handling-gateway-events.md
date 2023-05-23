@@ -24,7 +24,7 @@ myBot.gatewayEventCallbacks[$ "MESSAGE_CREATE"] = function(){
 
 To handle gateway events in a more advanced way, you'll need to use the `discord_gateWay_event_parse()` function that parses out the event's JSON payload into a struct. This struct will contain the following properties:
 - op (integer) : [Gateway opcode](https://discord.com/developers/docs/topics/opcodes-and-status-codes#gateway-gateway-opcodes), which indicates the payload type
-- d (JSON) : Event data
+- d (JSON) : Event data (In our examples, this will be a [message object](https://discord.com/developers/docs/resources/channel#message-object))
 - s (integer) : Sequence number of event used for [resuming sessions](https://discord.com/developers/docs/topics/gateway#resuming) and [heartbeating](https://discord.com/developers/docs/topics/gateway#sending-heartbeats)
 - t (string) : Event name
 
