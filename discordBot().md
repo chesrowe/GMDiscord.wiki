@@ -19,7 +19,7 @@ exception_unhandled_handler(function(_error){
 #### Parameters
 - `botToken`: The token of the Discord application you will be sending requests through. Find it [here](https://discord.com/developers/applications/)
 - `applicationId`: The application id of the Discord application you will be sending requests through. Find it [here](https://discord.com/developers/applications/)
-- `[useGatewayEvents]`: Whether of not this bot should connect to the [Discord gateway](https://discord.com/developers/docs/topics/gateway-events#gateway-events) and listen for events. This is the only way to handle [interactions](https://discord.com/developers/docs/interactions/receiving-and-responding#interactions) from Discord. For information on how to listen for events and respond to them, see: [Handling gateway events](https://github.com/chesrowe/GMDiscord/wiki/Handling-gateway-events)
+- `[useGatewayEvents]`: Whether or not this bot should connect to the [Discord gateway](https://discord.com/developers/docs/topics/gateway-events#gateway-events) and listen for events. This is the only way to handle [interactions](https://discord.com/developers/docs/interactions/receiving-and-responding#interactions) from Discord. For information on how to listen for events and respond to them, see: [Handling gateway events](https://github.com/chesrowe/GMDiscord/wiki/Handling-gateway-events)
 ## Methods
 
 ### `.messageSend(channelId, [content], [callback], [components], [embeds], [stickerIds], [files])`
