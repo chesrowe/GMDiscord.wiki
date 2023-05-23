@@ -16,7 +16,7 @@ Each bot created this way has its own gateway connection, and your program may h
 
 You can respond to gateway events via callbacks stored in a discordBot's `gatewayEventCallbacks` struct such as:
 ```gml
-//This sends a debug message when a new message id send in a server the bot is in.
+//This outputs a debug message when a new message is sent in a server the bot is in.
 myBot.gatewayEventCallbacks[$ "MESSAGE_CREATE"] = function(){
     show_debug_message("A message has been sent");
 }
