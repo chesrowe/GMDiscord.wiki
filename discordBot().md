@@ -209,9 +209,8 @@ var _channelId = "1234567890";
 var _messageId = "0987654321";
 
 // Define the callback function to handle the response
-// This callback will confirm that the message has been pinned
 var _callback = function() {
-    show_debug_message("Message pinned successfully.");
+    show_debug_message(async_load[? "result"]);
 };
 
 // Call the method
@@ -235,9 +234,8 @@ var _channelId = "1234567890";
 var _messageId = "0987654321";
 
 // Define the callback function to handle the response
-// This callback will confirm that the message has been unpinned
 var _callback = function() {
-    show_debug_message("Message unpinned successfully.");
+    show_debug_message(async_load[? "result"]);
 };
 
 // Call the method
@@ -262,9 +260,8 @@ var _channelId = "1234567890";
 var _messageId = "0987654321";
 
 // Define the callback function to handle the response
-// This callback will confirm that the message has been crossposted
 var _callback = function() {
-    show_debug_message("Message crossposted successfully.");
+    show_debug_message(async_load[? "result"]);
 };
 
 // Call the method
@@ -290,9 +287,8 @@ var _messageId = "0987654321";
 var _emoji = "😀";
 
 // Define the callback function to handle the response
-// This callback will confirm that the reaction has been added
 var _callback = function() {
-    show_debug_message("Reaction added successfully.");
+    show_debug_message(async_load[? "result"]);
 };
 
 // Call the method
