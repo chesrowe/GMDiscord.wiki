@@ -14,7 +14,7 @@ Each bot created this way has its own gateway connection, and your program may h
 - MESSAGE_DELETE
 - MESSAGE_DELETE_BULK
 
-You can respond to gateway events via callbacks stored in a discordBot's `gatewayEventCallbacks` struct such as:
+You can respond to gateway events via callbacks stored in a discordBot's `gatewayEventCallbacks` struct. The callbacks are executed in the networking async event. Here is a basic example:
 ```gml
 //This outputs a debug message when a new message is sent in a server the bot is in.
 myBot.gatewayEventCallbacks[$ "MESSAGE_CREATE"] = function(){
