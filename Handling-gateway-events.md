@@ -33,8 +33,8 @@ Here is taking the previous example one more step
 //This will send a debug message containing the last sent message in a bot's server
 myBot.gatewayEventCallbacks[$ "MESSAGE_CREATE"] = function(){
     var _event = discord_gateway_event_parse();
-    var _eventData = _event.d;
-    show_debug_message("New message: " + string(_eventData.content));
+    var _messageData = _event.d;
+    show_debug_message("New message: " + string(_messageData .content));
 }
 ```
 
