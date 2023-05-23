@@ -47,7 +47,12 @@ testBot.messageSend(testChannelId, "This is a test message");
 ```
 Message with components
 ```gml
+//Create the message components
+var _testButton = new discordMessageComponent(DISCORD_COMPONENT_TYPE.button, DISCORD_BUTTON_STYLE.primary, "Generate More", -1, "testButton");
+//Buttons must be contained in an 'actionRow'
+var _actionRow = new discordMessageComponent(DISCORD_COMPONENT_TYPE.actionRow, -1, "", -1, "actionRow", "", [_testButton]);
 
+myBot.messageSend("1100867908755783694", "This is a message with a button", -1, [_actionRow]);
 ```
 Message with embeds
 ```gml
