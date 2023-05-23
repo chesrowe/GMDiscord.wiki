@@ -21,6 +21,7 @@ exception_unhandled_handler(function(_error){
 - `applicationId`: The application id of the Discord application you will be sending requests through. Find it [here](https://discord.com/developers/applications/)
 - `[useGatewayEvents]`: Whether or not this bot should connect to the [Discord gateway](https://discord.com/developers/docs/topics/gateway-events#gateway-events) and listen for events. This is the only way to handle [interactions](https://discord.com/developers/docs/interactions/receiving-and-responding#interactions) from Discord. For information on how to listen for events and respond to them, see: [Handling gateway events](https://github.com/chesrowe/GMDiscord/wiki/Handling-gateway-events)
 ## Methods
+All methods include an optional callback argument. This callback is executed in the HTTP async event once a response to your request is received. If there is a problem with your request, the callback will not be executed and Discord's error message will be outputed to the console.
 
 ### `.messageSend(channelId, [content], [callback], [components], [embeds], [stickerIds], [files], [tts])`
 
@@ -312,7 +313,7 @@ var _emoji = "😀";
 
 // Define the callback function to handle the response
 var _callback = function() {
-    show_debug_message(async_load[? "result"]);
+    show_debug_message("Message crossposted successfully!);
 };
 
 // Call the method
@@ -340,12 +341,7 @@ var _emoji = "😀";
 // Define the callback function to handle the response
 // This callback will confirm that the reaction has been removed
 var _callback = function() {
-    var _response = async_load[? "result"];
-    if (!discord_response_is_error(_response)){ 
-        show_debug_message("Reaction removed successfully.");
-    }else{
-        show_debug_message(_response);        
-    }    
+    show_debug_message("Reaction removed successfully.");   
 };
 
 // Call the method
@@ -372,12 +368,7 @@ var _messageId = "0987654321";
 // Define the callback function to handle the response
 // This callback will confirm that all reactions have been removed
 var _callback = function() {
-    var _response = async_load[? "result"];
-    if (!discord_response_is_error(_response)){ 
-        show_debug_message("All reactions removed successfully.");
-    }else{
-        show_debug_message(_response);        
-    } 
+    show_debug_message("All reactions removed successfully.");  
 };
 
 // Call the method
@@ -465,10 +456,10 @@ var _channelData = {
 // This callback will display the ID of the newly created channel
 var _callback = function() {
     var _requestResponse = async_load[? "result"]
-	var _responseData = json_parse(_requestResponse);
-	var _channelId = _responseData.id;
+    var _responseData = json_parse(_requestResponse);
+    var _channelId = _responseData.id;
     
-	show_debug_message("New Channel ID: " + _channelId);	
+    show_debug_message("New Channel ID: " + _channelId);	
 };
 
 // Call the method
@@ -493,28 +484,9 @@ var _channelId = "1234567890";
 // Define the callback function to handle the response
 // This callback will confirm that the channel has been deleted
 var _callback = function() {
-    var _response = async_load[? "result"];
-    if (!discord_response_is_error(_response)){ 
-        show_debug_message("Channel deleted successfully.");
-    }else{
-        show_debug_message(_response);        
-    }    
+    show_debug_message("Channel deleted successfully."); 
 };
 
 // Call the method
 myBot.channelDelete(_channelId, _callback);
-
-
-// Define the callback function to handle the response
-// This callback will display the ID of the newly created channel
-var _callback = function() {
-    var _requestResponse = async_load[? "result"]
-    var _responseData = json_parse(_requestResponse);
-    var _channelId = _responseData.id;
-    
-    show_debug_message("New Channel ID: " + _channelId);
-};
-
-// Call the method
-myBot.channelCreate(_guildId, _channelData, _callback);
 ```
