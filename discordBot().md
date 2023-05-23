@@ -1,5 +1,5 @@
 ## Introduction
-- DOCS ARE WIP!!
+- **DOCS ARE WIP!!**
 
 Almost all interaction is done via a `discordBot()` struct. Here is an example of a simple error logging bot that sends exceptions to a channel in a Discord sever:
 ```gml
@@ -16,6 +16,10 @@ exception_unhandled_handler(function(_error){
 });
 ```
 # `discordBot(botToken, applicationId, [useGatewayEvents])`
+#### Parameters
+- `botToken`: The token of the Discord application you will be sending requests through. Find it [here](https://discord.com/developers/applications/)
+- `applicationId`: The application id of the Discord application you will be sending requests through. Find it [here](https://discord.com/developers/applications/)
+- `[useGatewayEvents]`: Whether of not this bot should connect to the [Discord gateway](https://discord.com/developers/docs/topics/gateway-events#gateway-events) and listen for events. This is the only way to handle [interactions](https://discord.com/developers/docs/interactions/receiving-and-responding#interactions) from Discord. For information on how to listen for events and respond to them, see: [Handling gateway events]()
 ## Methods
 
 ### `.messageSend(channelId, [content], [callback], [components], [embeds], [stickerIds], [files])`
@@ -30,8 +34,28 @@ Sends a message to the given Discord channel. The message must include at least 
 - `components`: Array of message component structs to include with the message. Default: -1
 - `embeds`: Array of embed structs, up to 10 rich embeds (up to 6000 characters). Default: -1
 - `stickerIds`: Array of snowflakes, IDs of up to 3 stickers in the server to send in the message. Default: -1
-- `files`: Array of discordFile structs to send in the message. Default: N/A
-- `tts`: Whether the message content is text-to-speech. Default: N/A
+- `files`: Array of discordFile structs to send in the message. Default: -1
+- `tts`: Whether the message content is text-to-speech. Default: false
+
+#### Examples
+Basic message
+```gml
+//Sends "This is a test message" to the given channel
+testBot = new discordBot(testBotToken, testBotApplicationId);
+testBot.messageSend(testChannelId, "This is a test message");
+```
+Message with components
+```gml
+
+```
+Message with embeds
+```gml
+
+```
+Message with attachments
+```gml
+
+```
 
 ### `.messageEdit(channelId, messageId, [content], [callback], [components], [embeds], [attachments], [files])`
 
@@ -45,8 +69,8 @@ Edits a message in the given Discord channel. The edit must include at least one
 - `callback`: The function to execute for the request's response. Default: -1
 - `components`: Array of message component structs to include with the message. Default: -1
 - `embeds`: Array of embed structs, up to 10 rich embeds (up to 6000 characters). Default: -1
-- `attachments`: Array of existing attachment objects to keep. Default: -1
-- `files`: Array of discordFile structs to send in the message. Default: N/A
+- `attachments`: Array of existing attachment objects to keep. This is ONLY used when you are using your files in an embed!! Default: -1
+- `files`: Array of discordFile structs to send in the message. Default: -1
 
 ### `.messageDelete(channelId, messageId, [callback])`
 
