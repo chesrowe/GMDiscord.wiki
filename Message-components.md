@@ -19,7 +19,7 @@ myBot.messageSend(global.config.errorChannelId, "Select one", -1, [_actionRow]);
 ![result](https://i.imgur.com/Dfs2WoD.png)
 
 ## `discordMessageComponent(type, [style], [label], [customId], [emoji], [url], [components], [options])`
-Constructs a new Discord message component. This constructor is all inclusive for every component type, but you probably want to use the individual constructors like [`discordMessageComponentButton`](https://github.com/chesrowe/GMDiscord/wiki/Message-components/_edit#discordmessagecomponentbutton)
+Constructs a new Discord message component. This constructor is all inclusive for every component type, but you probably want to use the individual constructors like [`discordMessageComponentButton`](https://github.com/chesrowe/GMDiscord/wiki/Message-components/#discordmessagecomponentbutton)
 
 ### Parameters
 - `type{enum.DISCORD_COMPONENT_TYPE}`: The component type (actionRow, button, selectMenu, etc). 
