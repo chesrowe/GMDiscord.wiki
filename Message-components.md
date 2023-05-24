@@ -3,7 +3,7 @@
 ## `discordMessageComponentActionRow(components)`
 Container for other components
 
-## `discordMessageComponentSelectMenu`
+## `discordMessageComponentSelectMenu(type, customId, [options], [channelTypes], [placeholder], [minValues], [maxValues], [disabled])`
 
 ### Parameters
 
