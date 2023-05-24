@@ -1,5 +1,12 @@
+## `discordMessageComponentButton`
+
+## `discordMessageComponentActionRow(components)`
+Container for other components
+
+## `discordMessageComponentSelectMenu`
+
 ## `discordMessageComponent(type, [style], [label], [customId], [emoji], [url], [components], [options])`
-Constructs a new Discord message component.
+Constructs a new Discord message component. This constructor is all inclusive for every component type, but you probably want to use the individual constructors like `discordMessageComponentButton`
 
 ### Parameters
 - `type{enum.DISCORD_COMPONENT_TYPE}`: The component type (actionRow, button, selectMenu, etc). 
