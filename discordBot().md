@@ -39,22 +39,26 @@ Sends a message to the given Discord channel. The message must include at least 
 - `tts`: Whether the message content is text-to-speech. Default: false
 
 #### Examples
-Basic message
+- Basic message
 ```gml
 //Sends "This is a test message" to the given channel
 testBot = new discordBot(testBotToken, testBotApplicationId);
 testBot.messageSend(testChannelId, "This is a test message");
 ```
-Message with components
+- Message with [components](https://github.com/chesrowe/GMDiscord/wiki/Message-components)
 ```gml
 //Create the message components
-var _testButton = new discordMessageComponent(DISCORD_COMPONENT_TYPE.button, DISCORD_BUTTON_STYLE.primary, "Generate More", -1, "testButton");
+var _testButton = new discordMessageComponentButton("Test Button", "testButton", DISCORD_BUTTON_STYLE.primary);
 //Buttons must be contained in an 'actionRow'
-var _actionRow = new discordMessageComponent(DISCORD_COMPONENT_TYPE.actionRow, -1, "", -1, "actionRow", "", [_testButton]);
+var _actionRow = new discordMessageComponentActionRow([_testButton]);
 
 myBot.messageSend("1100867908755783694", "This is a message with a button", -1, [_actionRow]);
 ```
-Message with embeds
+Result:
+
+![result](https://i.imgur.com/dj2gtAU.png)
+
+- Message with embeds
 ```gml
 
 ```
