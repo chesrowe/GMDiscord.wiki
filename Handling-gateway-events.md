@@ -8,7 +8,7 @@ When constructing a new discordBot, make sure the `useGatewayEvents` argument(th
 ```Gml
 testBot = new discordBot(botToken, botApplicationId, true)
 ```
-Each bot created this way has its own gateway connection, and your program may have multiple bots connected to the gateway separately. Each bot will then listen for gateway events. A list of all possible events can be found [here](https://discord.com/developers/docs/topics/gateway#list-of-intents). Some examples are:
+Also, you may have as many bots as you want it your program, only one can have an active gateway connection at a time currently. A list of all possible events can be found [here](https://discord.com/developers/docs/topics/gateway#list-of-intents). Some examples are:
 - MESSAGE_CREATE
 - MESSAGE_UPDATE
 - MESSAGE_DELETE
