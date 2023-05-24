@@ -1,7 +1,18 @@
+## What are message components?
+> Message components are a framework for adding interactive elements to the messages your app or bot sends. They're accessible, customizable, and easy to use.
+> Components are a new field on the [message object](https://discord.com/developers/docs/resources/channel#message-object), so you can use them whether you're sending messages or responding to a slash command or other interaction.
+> The top-level components field is an array of Action Row components.
+
 ## `discordMessageComponentButton`
 
 ## `discordMessageComponentActionRow(components)`
-Container for other components
+[Action rows](https://discord.com/developers/docs/interactions/message-components#action-rows) are containers for other components.
+- You can have up to 5 Action Rows per message
+- An Action Row cannot contain another Action Row
+
+### Parameters
+- `components{array}`: An array of message components 
+
 
 ## `discordMessageComponentSelectMenu(type, customId, [options], [channelTypes], [placeholder], [minValues], [maxValues], [disabled])`
 
