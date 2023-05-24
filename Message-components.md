@@ -12,6 +12,20 @@
 - `components{array}`: An array of message components 
 
 ## `discordMessageComponentButton(customId, label, style, [emoji], [url], [disabled])`
+Clickable buttons added to messages.
+
+### Example
+```gml
+//Create the message components
+var _testButton = new discordMessageComponentButton("Test Button", "testButton", DISCORD_BUTTON_STYLE.primary);
+//Buttons must be contained in an 'actionRow'
+var _actionRow = new discordMessageComponentActionRow([_testButton]);
+
+myBot.messageSend("1100867908755783694", "This is a message with a button", -1, [_actionRow]);
+```
+Result:
+
+![result](https://i.imgur.com/dj2gtAU.png)
 
 ## `discordMessageComponentSelectMenu(type, customId, [options], [channelTypes], [placeholder], [minValues], [maxValues], [disabled])`
 
@@ -29,7 +43,7 @@ myBot.messageSend(global.config.errorChannelId, "Select one", -1, [_actionRow]);
 ![result](https://i.imgur.com/Dfs2WoD.png)
 
 ## `discordMessageComponent(type, [style], [label], [customId], [emoji], [url], [components], [options])`
-Constructs a new Discord message component. This constructor is all inclusive for every component type, but you probably want to use the individual constructors like [`discordMessageComponentButton`](https://github.com/chesrowe/GMDiscord/wiki/Message-components/#discordmessagecomponentbutton)
+Constructs a new Discord message component. This constructor is all inclusive for every component type, but you probably want to use the individual constructors like [`discordMessageComponentButton`](# discordmessagecomponentbutton)
 
 ### Parameters
 - `type{enum.DISCORD_COMPONENT_TYPE}`: The component type (actionRow, button, selectMenu, etc). 

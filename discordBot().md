@@ -499,3 +499,20 @@ var _callback = function() {
 // Call the method
 myBot.channelDelete(_channelId, _callback);
 ```
+
+### `.guildCommandCreate(guildId, command, [callback])`
+
+Registers a new command for a guild.
+
+#### Parameters
+
+- `guildId` (string): The id of the guild where the command will be registered.
+- `command` (struct.discordGuildCommand): [discordGuildCommand](https://github.com/chesrowe/GMDiscord/wiki/Commands) Struct containing the command's name, description, and options.
+- `callback` (function): The function to execute for the request's response. Default: -1.
+
+#### Example
+```gml
+
+
+```
+
