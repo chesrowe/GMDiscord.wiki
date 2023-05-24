@@ -3,8 +3,6 @@
 > Components are a new field on the [message object](https://discord.com/developers/docs/resources/channel#message-object), so you can use them whether you're sending messages or responding to a slash command or other interaction.
 > The top-level components field is an array of Action Row components.
 
-## `discordMessageComponentButton`
-
 ## `discordMessageComponentActionRow(components)`
 [Action rows](https://discord.com/developers/docs/interactions/message-components#action-rows) are containers for other components.
 - You can have up to 5 Action Rows per message
@@ -13,6 +11,7 @@
 ### Parameters
 - `components{array}`: An array of message components 
 
+## `discordMessageComponentButton(customId, label, style, [emoji], [url], [disabled])`
 
 ## `discordMessageComponentSelectMenu(type, customId, [options], [channelTypes], [placeholder], [minValues], [maxValues], [disabled])`
 
