@@ -2,6 +2,8 @@
 
 Welcome to the GMDiscord wiki! This library provides Discord API integration for GameMaker, allowing you to create interactive and engaging experiences for your Discord community directly in GML.
 
+I've tried to follow the [official docs](https://discord.com/developers/docs) very closely. 
+
 ## **Main Features**
 
 The core of this library is the `discordBot()` constructor function. The resulting structs are the heart of the library, providing the main functionality and access to the Discord API.
