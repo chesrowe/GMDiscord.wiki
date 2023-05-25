@@ -21,7 +21,18 @@
   - [`.DMCreate()`](https://github.com/chesrowe/GMDiscord/wiki/discordBot()#dmcreateuserid-callback)
   - [`.channelCreate()`](https://github.com/chesrowe/GMDiscord/wiki/discordBot()#channelcreateguildid-type-name-callback)
   - [`.channelDelete()`](https://github.com/chesrowe/GMDiscord/wiki/discordBot()#channeldeletechannelid-callback)
-  - [`.guildcommandcreate()`](https://github.com/chesrowe/GMDiscord/wiki/discordBot()#guildcommandcreateguildid-command-callback)
+  - [`.guildcommandCreate()`](https://github.com/chesrowe/GMDiscord/wiki/discordBot()#guildcommandcreateguildid-command-callback)
+  - [`.guildcommandEdit()`](https://github.com/chesrowe/GMDiscord/wiki/discordBot()#guildcommandeditguildid-commandid-commanddata-callback)
+  - [`.guildcommandGet()`](https://github.com/chesrowe/GMDiscord/wiki/discordBot()#guildcommandgetguildid-commandid-callback)
+  - [`.guildMemberBan()`](https://github.com/chesrowe/GMDiscord/wiki/discordBot()#guildmemberbanguildid-userid-deletemessageseconds-reason-callback)
+  - [`.guildMemberKick()`](https://github.com/chesrowe/GMDiscord/wiki/discordBot()#guildmemberkickguildid-userid-reason-callback)
+  - [`.guildMembersGet()`](https://github.com/chesrowe/GMDiscord/wiki/discordBot()#guildmembersgetguildid-callback)
+  - [`.guildChannelsGet()`](https://github.com/chesrowe/GMDiscord/wiki/discordBot()#guildchannelsgetguildid-callback)
+  - [`.triggerTypingIndicator()`](https://github.com/chesrowe/GMDiscord/wiki/discordBot()#triggertypingindicatorchannelid-callback)
+  - [`.interactionResponseSend()`](https://github.com/chesrowe/GMDiscord/wiki/discordBot()#interactionresponsesendinteractionid-interactiontoken-callbacktype-content-callback-components-embeds-tts)
+  - [`.interactionResponseEdit()`](https://github.com/chesrowe/GMDiscord/wiki/discordBot()#interactionresponseeditapplicationid-interactiontoken-content-callback-components-embeds-attachments-files)
+  - [`.interactionResponseDelete()`](https://github.com/chesrowe/GMDiscord/wiki/discordBot()#interactionresponsedeleteapplicationid-interactiontoken-callback)
+  - [`.interactionResponseFollowUp()`](https://github.com/chesrowe/GMDiscord/wiki/discordBot()#interactionresponsefollowupapplicationid-interactiontoken-content-callback-components-embeds-attachments-files)
 </details>
 
 <details>
