@@ -550,7 +550,7 @@ Deletes a command for a guild.
 Retrieves a specific command for a guild. 
 
 #### **Returns**
-Returns an [application command object](https://discord.com/developers/docs/interactions/application-commands#application-command-object).
+Returns an [application command struct](https://discord.com/developers/docs/interactions/application-commands#application-command-object).
 
 #### **Parameters**
 
