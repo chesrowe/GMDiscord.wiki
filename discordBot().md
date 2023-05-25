@@ -661,7 +661,10 @@ myBot.guildCommandGet(_guildId, _commandId, _callback);
 
 ### **`.guildMemberBan(guildId, userId, [deleteMessageSeconds], [reason], [callback])`**
 
-Bans a guild member.
+Bans a guild member. 
+
+#### Returns
+Returns a 204 empty response on success. Fires a [Guild Ban Add](https://discord.com/developers/docs/topics/gateway-events#guild-ban-add) Gateway event.
 
 #### **Parameters**
 
@@ -735,10 +738,9 @@ var _userId = "9876543210";
 
 // Define the callback function to handle the response
 var _callback = function() {
-    var _response = async_load[? "result"];
-    var _banObject = json_parse(_response);
+    var _banObject = discord_http_response_result();
     
-    // Access the properties of the ban object
+    // Access the properties of the ban struct
     var _banReason = _banObject.reason;
     var _bannedBy = _banObject.user.username;
     
@@ -752,7 +754,7 @@ myBot.guildMemberBanGet(_guildId, _userId, _callback);
 
 ### **`.guildMemberUnban(guildId, userId, [callback])`**
 
-Unbans a guild member.
+Unbans a guild member. Fires a Guild Ban [Remove Gateway event](https://discord.com/developers/docs/topics/gateway-events#guild-ban-remove).
 
 #### **Parameters**
 
