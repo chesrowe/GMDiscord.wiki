@@ -502,20 +502,71 @@ myBot.channelDelete(_channelId, _callback);
 
 Registers a new command for a guild. Note that creating a command with the same name as an existing one will overwrite the old one.
 
+#### **Returns**
+Returns a [application command struct](https://discord.com/developers/docs/interactions/application-commands#application-command-object), which will contain the following properites:
+<details>
+<summary>application command</summary>
+
+- **`id`** *(string)*: Unique ID of the command
+- **`type`** *(int)*: A command type from the `DISCORD_COMMAND_TYPE` enum like `DISCORD_COMMAND_TYPE.chatInput`
+- **`application_id`** *(string)*: ID of the parent application(bot)
+- **`guild_id`** *(string)*: Guild ID of the command, if not global
+- **`name`** *(string)*: Name of the command
+- **`name_localizations`** *(struct)*: Localization dictionary for name field with keys in available locales. Values follow the same restrictions as `name`.
+- **`description`** *(string)*: Description for `CHAT_INPUT` commands, 1-100 characters. Empty string for `USER` and `MESSAGE` commands.
+- **`description_localizations`** *(struct, optional)*: Localization dictionary for description field with keys in available locales. Values follow the same restrictions as `description`.
+- **`options`** *(array of application command option)*: Parameters for the command, maximum of 25. Applicable for `CHAT_INPUT`.
+- **`default_member_permissions`** *(string)*: Set of permissions represented as a bit set.
+- **`dm_permission`** *(boolean)*: Indicates whether the command is available in DMs with the app, only for globally-scoped commands. By default, commands are visible.
+- **`default_permission`** *(boolean)*: Not recommended for use as field will soon be deprecated. Indicates whether the command is enabled by default when the app is added to a guild, defaults to `true`.
+- **`nsfw`** *(boolean)*: Indicates whether the command is age-restricted, defaults to `false`.
+- **`version`** *(string)*: Autoincrementing version identifier updated during substantial record changes.
+</details>
+
 #### **Parameters**
 
-- **`guildId`** *(string)*: The id of the guild where the command will be registered.
+- **`guildId`** *(string)*: The id of the guild(server) where the command will be registered.
 - **`command`** *(struct.discordGuildCommand)*: [discordGuildCommand](https://github.com/chesrowe/GMDiscord/wiki/Commands) Struct containing the command's name, description, and options.
 - **`callback`** *(function, optional)*: The function to execute for the request's response. Default: -1.
 
 #### **Example**
 ```gml
+// Create a simple slash command where the user types /ping
+var _guildId = "12344566778";
+var _testGuildCommand = new discordGuildCommand("ping", "Just a test.", DISCORD_COMMAND_TYPE.chatInput);
 
+// Callback that outputs the newly created command's id
+var _callback = function(){
+    show_message("Command created with id: " + string(_responseData.id));
+}
+
+myBot.guildCommandCreate(_guildId, _testGuildCommand, _callback);
 ```
 
 ### **`.guildCommandEdit(guildId, commandId, commandData, [callback])`**
 
 Edits an existing command for a guild.
+
+#### **Returns**
+Returns a [application command struct](https://discord.com/developers/docs/interactions/application-commands#application-command-object), which will contain the following properites:
+<details>
+<summary>application command</summary>
+
+- **`id`** *(string)*: Unique ID of the command
+- **`type`** *(int)*: A command type from the `DISCORD_COMMAND_TYPE` enum like `DISCORD_COMMAND_TYPE.chatInput`
+- **`application_id`** *(string)*: ID of the parent application(bot)
+- **`guild_id`** *(string)*: Guild ID of the command, if not global
+- **`name`** *(string)*: Name of the command
+- **`name_localizations`** *(struct)*: Localization dictionary for name field with keys in available locales. Values follow the same restrictions as `name`.
+- **`description`** *(string)*: Description for `CHAT_INPUT` commands, 1-100 characters. Empty string for `USER` and `MESSAGE` commands.
+- **`description_localizations`** *(struct, optional)*: Localization dictionary for description field with keys in available locales. Values follow the same restrictions as `description`.
+- **`options`** *(array of application command option)*: Parameters for the command, maximum of 25. Applicable for `CHAT_INPUT`.
+- **`default_member_permissions`** *(string)*: Set of permissions represented as a bit set.
+- **`dm_permission`** *(boolean)*: Indicates whether the command is available in DMs with the app, only for globally-scoped commands. By default, commands are visible.
+- **`default_permission`** *(boolean)*: Not recommended for use as field will soon be deprecated. Indicates whether the command is enabled by default when the app is added to a guild, defaults to `true`.
+- **`nsfw`** *(boolean)*: Indicates whether the command is age-restricted, defaults to `false`.
+- **`version`** *(string)*: Autoincrementing version identifier updated during substantial record changes.
+</details>
 
 #### **Parameters**
 
@@ -526,7 +577,16 @@ Edits an existing command for a guild.
 
 #### **Example** 
 ```gml
+// Create a simple slash command where the user types /ping
+var _guildId = "12344566778";
+var _CommandId = "132346763443";
 
+// Callback that outputs the newly created command's id
+var _callback = function(){
+    show_message("Command edited with id: " + string(_responseData.id));
+}
+
+myBot.guildCommandEdit(_guildId, _commandId, _callback);
 ```
 
 ### **`.guildCommandDelete(guildId, commandId, [callback])`**
@@ -542,7 +602,15 @@ Deletes a command for a guild.
 #### **Example** 
 
 ```gml
+var _guildId = "1134213345";
+var _commandId = "1108924751705030726"
 
+// Callback will execute if the response comes back error free
+var _callback = function(){
+	show_debug_message("Command deleted.");	
+}
+
+myBot.guildCommandDelete(_guildId, _commandId, _callback);
 ```
 
 ### **`.guildCommandGet(guildId, commandId, [callback])`**
@@ -550,7 +618,25 @@ Deletes a command for a guild.
 Retrieves a specific command for a guild. 
 
 #### **Returns**
-Returns an [application command struct](https://discord.com/developers/docs/interactions/application-commands#application-command-object).
+RReturns a [application command struct](https://discord.com/developers/docs/interactions/application-commands#application-command-object), which will contain the following properites:
+<details>
+<summary>application command</summary>
+
+- **`id`** *(string)*: Unique ID of the command
+- **`type`** *(int)*: A command type from the `DISCORD_COMMAND_TYPE` enum like `DISCORD_COMMAND_TYPE.chatInput`
+- **`application_id`** *(string)*: ID of the parent application(bot)
+- **`guild_id`** *(string)*: Guild ID of the command, if not global
+- **`name`** *(string)*: Name of the command
+- **`name_localizations`** *(struct)*: Localization dictionary for name field with keys in available locales. Values follow the same restrictions as `name`.
+- **`description`** *(string)*: Description for `CHAT_INPUT` commands, 1-100 characters. Empty string for `USER` and `MESSAGE` commands.
+- **`description_localizations`** *(struct, optional)*: Localization dictionary for description field with keys in available locales. Values follow the same restrictions as `description`.
+- **`options`** *(array of application command option)*: Parameters for the command, maximum of 25. Applicable for `CHAT_INPUT`.
+- **`default_member_permissions`** *(string)*: Set of permissions represented as a bit set.
+- **`dm_permission`** *(boolean)*: Indicates whether the command is available in DMs with the app, only for globally-scoped commands. By default, commands are visible.
+- **`default_permission`** *(boolean)*: Not recommended for use as field will soon be deprecated. Indicates whether the command is enabled by default when the app is added to a guild, defaults to `true`.
+- **`nsfw`** *(boolean)*: Indicates whether the command is age-restricted, defaults to `false`.
+- **`version`** *(string)*: Autoincrementing version identifier updated during substantial record changes.
+</details>
 
 #### **Parameters**
 
@@ -561,10 +647,19 @@ Returns an [application command struct](https://discord.com/developers/docs/inte
 #### **Example** 
 
 ```gml
+var _guildId = "1134213345";
+var _commandId = "1108924751705030726"
 
+// Callback will output the name of the given command
+var _callback = function(){
+    var _responseData = async_load[? "result"];
+	show_debug_message("Command name: " + string(_responseData.name));	
+}
+
+myBot.guildCommandGet(_guildId, _commandId, _callback);
 ```
 
-### **`.guildMemberBan(guildId, userId, [deleteMessageDays], [reason], [callback])`**
+### **`.guildMemberBan(guildId, userId, [deleteMessageSeconds], [reason], [callback])`**
 
 Bans a guild member.
 
@@ -572,7 +667,7 @@ Bans a guild member.
 
 - **`guildId`** *(string)*: The ID of the guild.
 - **`userId`** *(string)*: The ID of the user to ban.
-- **`deleteMessageDays`** *(real, optional)*: Number of days to delete messages for (0-7). Default: 0.
+- **`deleteMessageSeconds`** *(real, optional)*: number of seconds to delete messages for, between 0 and 604800 (7 days). Default: 0.
 - **`reason`** *(string, optional)*: The reason for the ban. Default: "".
 - **`callback`** *(function)*: The function to execute for the request's response.
 
@@ -584,7 +679,7 @@ var _guildId = "1234567890";
 var _userId = "9876543210";
 
 // Define the number of days to delete messages and the reason for the ban
-var _deleteMessageDays = 7;
+var _deleteMessageSeconds = 604800; //Deletes a week worth of the banned users messages in the guild
 var _reason = "Violation of server rules";
 
 // Define the callback function to handle the response
@@ -593,7 +688,7 @@ var _callback = function() {
 };
 
 // Call the method
-myBot.guildMemberBan(_guildId, _userId, _deleteMessageDays, _reason, _callback);
+myBot.guildMemberBan(_guildId, _userId, _deleteMessageSeconds, _reason, _callback);
 ```
 
 ### **`.guildMemberUnban(guildId, userId, [callback])`**
