@@ -25,6 +25,8 @@
 >- An Action Row can contain up to 5 buttons
 >- An Action Row containing buttons cannot also contain any select menu components
 
+Official docs for buttons [here](https://discord.com/developers/docs/interactions/message-components#buttons).
+
 #### **Buttons styles**
 There are 5 different styles of buttons. Use the `DISCORD_BUTTON_STYLE` enum when inputing a style
 
