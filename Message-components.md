@@ -1,11 +1,11 @@
 ## **What are message components?**
----
+
 > Message components are a framework for adding interactive elements to the messages your app or bot sends. They're accessible, customizable, and easy to use.
 > Components are a new field on the [message object](https://discord.com/developers/docs/resources/channel#message-object), so you can use them whether you're sending messages or responding to a slash command or other interaction.
 > The top-level components field is an array of Action Row components.
 
 ## **Constructors**
----
+
 ### **`discordMessageComponentActionRow(components)`**
 [Action rows](https://discord.com/developers/docs/interactions/message-components#action-rows) are containers for other components.
 - You can have up to 5 Action Rows per message
@@ -16,10 +16,11 @@
 
 #### **Example**
 ```gml
-
+//Other Components can then be added to the action row
+var _actionRow = new discordMessageComponentActionRow([_testButton]);
 ```
 
-### **`discordMessageComponentButton(customId, label, style, [emoji], [url], [disabled])`**
+### **`discordMessageComponentButton(customId, label, style, [emoji], [url], [disabled])`** 
 > Buttons are interactive components that render in messages. They can be clicked by users, and send an interaction to your app when clicked.
 >- Buttons must be sent inside an Action Row
 >- An Action Row can contain up to 5 buttons

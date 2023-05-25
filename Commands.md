@@ -10,6 +10,9 @@ Read the offical docs about application commands [here](https://discord.com/deve
 
 Commands can be either global or tied to a guild(server).
 
+### **How to response to commands**
+When a user uses a command, a "INTERACTION_CREATE" [gateway event](https://discord.com/developers/docs/topics/gateway-events) is fired off
+
 ## **Constructors**
 
 ### **`.discordGuildCommand(name, description, type, options, defaultMemberPermissions, [dmPermission], [defaultPermission], [nsfw])`**

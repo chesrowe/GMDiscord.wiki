@@ -663,7 +663,7 @@ myBot.guildCommandGet(_guildId, _commandId, _callback);
 
 Bans a guild member. 
 
-#### Returns
+#### **Returns**
 Returns a 204 empty response on success. Fires a [Guild Ban Add](https://discord.com/developers/docs/topics/gateway-events#guild-ban-add) Gateway event.
 
 #### **Parameters**
@@ -752,9 +752,12 @@ var _callback = function() {
 myBot.guildMemberBanGet(_guildId, _userId, _callback);
 ```
 
-### **`.guildMemberUnban(guildId, userId, [callback])`**
+### **`.guildMemberUnban(guildId, userId, [callback], [reason])`**
 
-Unbans a guild member. Fires a Guild Ban [Remove Gateway event](https://discord.com/developers/docs/topics/gateway-events#guild-ban-remove).
+Unbans a guild member. Fires a Guild Ban [Remove Gateway event][def].
+
+#### **Returns**
+Returns a 204 empty response on success. Fires a [Guild Ban Remove](https://discord.com/developers/docs/topics/gateway-events#guild-ban-remove) Gateway event.
 
 #### **Parameters**
 
@@ -768,6 +771,7 @@ Unbans a guild member. Fires a Guild Ban [Remove Gateway event](https://discord.
 // Define the ID of the guild and the user to unban
 var _guildId = "1234567890";
 var _userId = "9876543210";
+var _reason = "User redeemed themselves.";
 
 // Define the callback function to handle the response
 var _callback = function() {
@@ -775,10 +779,10 @@ var _callback = function() {
 };
 
 // Call the method
-myBot.guildMemberUnban(_guildId, _userId, _callback);
+myBot.guildMemberUnban(_guildId, _userId, _callback, _reason);
 ```
 
-### **`.guildMemberKick(guildId, userId, [reason], [callback])`**
+### **`.guildMemberKick(guildId, userId, [callback], [reason])`**
 
 Kicks a guild member.
 
@@ -786,8 +790,8 @@ Kicks a guild member.
 
 - **`guildId`** *(string)*: The ID of the guild.
 - **`userId`** *(string)*: The ID of the user to kick.
-- **`reason`** *(string, optional)*: The reason for the kick. Default: "".
 - **`callback`** *(function)*: The function to execute for the request's response.
+- **`reason`** *(string, optional)*: The reason for the kick. Default: "".
 
 #### **Example**
 
@@ -1037,3 +1041,4 @@ var _callback = function() {
 // Call the method
 myBot.interactionResponseFollowUp(_applicationId, _interactionToken, _content, _callback);
 ```
+
