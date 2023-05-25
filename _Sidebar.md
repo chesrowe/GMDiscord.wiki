@@ -1,6 +1,4 @@
-<details>
-<summary><a href="https://github.com/chesrowe/GMDiscord/wiki">Home</a></summary>
-</details>
+[Home](https://github.com/chesrowe/GMDiscord/wiki)
 
 <details>
 <summary><a href="https://github.com/chesrowe/GMDiscord/wiki/discordBot()">discordBot()</a></summary>
