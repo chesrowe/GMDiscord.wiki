@@ -14,7 +14,7 @@
 #### **Parameters**
 - **`components`** *(array)*: An array of message components 
 
-#### 
+#### **Example**
 ```gml
 
 ```

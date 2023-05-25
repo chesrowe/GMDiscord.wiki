@@ -1,4 +1,4 @@
-[Home](https://github.com/chesrowe/GMDiscord/wiki)
+[**Home**](https://github.com/chesrowe/GMDiscord/wiki)
 
 <details>
 <summary><a href="https://github.com/chesrowe/GMDiscord/wiki/discordBot()">discordBot()</a></summary>
@@ -43,3 +43,15 @@
   - [`.discordGuildCommand()`](https://github.com/chesrowe/GMDiscord/wiki/Commands)
   - [`.discordCommandOption()`](https://github.com/chesrowe/GMDiscord/wiki/Commands)
 </details>
+
+[Handling Gateway Events](https://github.com/chesrowe/GMDiscord/wiki/handling-gateway-events)
+
+<details>
+<summary><a href="https://github.com/chesrowe/GMDiscord/wiki/message-components">Message Components</a></summary>
+
+- Constructors
+  - [`discordMessageComponentActionRow()`](https://github.com/chesrowe/GMDiscord/wiki/Message-components#discordmessagecomponentactionrowcomponents)
+  - [`discordMessageComponentButton()`](https://github.com/chesrowe/GMDiscord/wiki/Message-components#discordmessagecomponentbuttoncustomid-label-style-emoji-url-disabled)
+  - [`discordMessageComponentSelectMenu()`](https://github.com/chesrowe/GMDiscord/wiki/Message-components#discordmessagecomponentselectmenutype-customid-options-channeltypes-placeholder-minvalues-maxvalues-disabled)
+  -  [`discordMessageComponent()`](https://github.com/chesrowe/GMDiscord/wiki/Message-components#discordmessagecomponenttype-style-label-customid-emoji-url-components-options)
+
