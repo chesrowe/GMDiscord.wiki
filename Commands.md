@@ -29,7 +29,16 @@ Constructs a new discordGuildCommand struct.
 #### **Example**
 
 ```gml
+// Create a simple slash command where the user types /ping
+var _guildId = "12344566778";
+var _testGuildCommand = new discordGuildCommand("ping", "Just a test.", DISCORD_COMMAND_TYPE.chatInput);
 
+// Callback that outputs the newly created command's id
+var _callback = function(){
+    show_message("Command created with id: " + string(_responseData.id));
+}
+
+myBot.guildCommandCreate(_guildId, _testGuildCommand, _callback);
 ```
 
 ### **`.discordCommandOption(type, name, description, required, [choices], [options], [channelTypes], [minValue], [maxValue], [minLength], [maxLength], [autocomplete])`**
