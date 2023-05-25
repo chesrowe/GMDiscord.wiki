@@ -29,14 +29,14 @@ Sends a message to the given Discord channel. The message must include at least 
 
 #### **Parameters**
 
-- **`channelId`**: The id of the channel that the message is being sent to
-- **`content`**: The Message you want to send (Up to 2000 characters). Default: N/A
-- **`callback`**: The function to execute for the request's response. Default: -1
-- **`components`**: Array of message component structs to include with the message. Default: -1
-- **`embeds`**: Array of embed structs, up to 10 rich embeds (up to 6000 characters). Default: -1
-- **`stickerIds`**: Array of snowflakes, IDs of up to 3 stickers in the server to send in the message. Default: -1
-- **`files`**: Array of discordFile structs to send in the message. Default: -1
-- **`tts`**: Whether the message content is text-to-speech. Default: false
+- **`channelId`** *(string)*: The id of the channel that the message is being sent to.
+- **`content`** *(string, optional)*: The Message you want to send (Up to 2000 characters). Default: N/A.
+- **`callback`** *(function, optional)*: The function to execute for the request's response. Default: -1.
+- **`components`** *(array, optional)*: Array of message component structs to include with the message. Default: -1.
+- **`embeds`** *(array, optional)*: Array of embed structs, up to 10 rich embeds (up to 6000 characters). Default: -1.
+- **`stickerIds`** *(array, optional)*: Array of snowflakes, IDs of up to 3 stickers in the server to send in the message. Default: -1.
+- **`files`** *(array, optional)*: Array of discordFile structs to send in the message. Default: -1.
+- **`tts`** *(bool, optional)*: Whether the message content is text-to-speech. Default: false.
 
 #### **Examples**
 - **Basic message**
@@ -73,14 +73,14 @@ Edits a message in the given Discord channel. The edit must include at least one
 
 #### **Parameters**
 
-- **`channelId`**: The id of the channel where the message is located
-- **`messageId`**: The id of the message to be edited
-- **`content`**: The new message content (Up to 2000 characters). Default: N/A
-- **`callback`**: The function to execute for the request's response. Default: -1
-- **`components`**: Array of message component structs to include with the message. Default: -1
-- **`embeds`**: Array of embed structs, up to 10 rich embeds (up to 6000 characters). Default: -1
-- **`attachments`**: Array of existing attachment objects to keep. This is ONLY used when you are using your files in an embed!! Default: -1
-- **`files`**: Array of discordFile structs to send in the message. Default: -1
+- **`channelId`** *(string)*: The id of the channel where the message is located.
+- **`messageId`** *(string)*: The id of the message to be edited.
+- **`content`** *(string, optional)*: The new message content (Up to 2000 characters). Default: N/A.
+- **`callback`** *(function, optional)*: The function to execute for the request's response. Default: -1.
+- **`components`** *(array, optional)*: Array of message component structs to include with the message. Default: -1.
+- **`embeds`** *(array, optional)*: Array of embed structs, up to 10 rich embeds (up to 6000 characters). Default: -1.
+- **`attachments`** *(array, optional)*: Array of existing attachment objects to keep. This is ONLY used when you are using your files in an embed!! Default: -1.
+- **`files`** *(array, optional)*: Array of discordFile structs to send in the message. Default: -1.
 
 ### **`.messageDelete(channelId, messageId, [callback])`**
 
@@ -88,10 +88,10 @@ Deletes a message from the given Discord channel.
 
 #### **Parameters**
 
-- **`channelId`**: The id of the channel that the message is being deleted from.
-- **`messageId`**: The id of the message to delete.
-- **`callback`**: The function to execute for the request's response. Default: -1.
-
+- **`channelId`** *(string)*: The id of the channel that the message is being deleted from.
+- **`messageId`** *(string)*: The id of the message to delete.
+- **`callback`** *(function, optional)*: The function to execute for the request's response. Default: -1.
+  
 #### **Example**
 
 ```gml
@@ -114,9 +114,9 @@ Deletes multiple messages in a single request from the given Discord channel.
 
 #### **Parameters**
 
-- **`channelId`**: The id of the channel containing the messages to be deleted.
-- **`messages`**: Array of message IDs to be deleted.
-- **`callback`**: The function to execute for the request's response. Default: -1.
+- **`channelId`** *(string)*: The id of the channel that the messages are being deleted from.
+- **`messages`** *(array)*: An array of message ids to delete.
+- **`callback`** *(function, optional)*: The function to execute for the request's response. Default: -1.
 
 #### **Example**
 
@@ -140,9 +140,9 @@ Retrieves a specific message in the given Discord channel.
 
 #### Parameters
 
-- **`channelId`**: The id of the channel that the message is in.
-- **`messageId`**: The id of the message you want to get.
-- **`callback`**: The function to execute for the request's response. Default: -1.
+- **`channelId`** *(string)*: The id of the channel that the message is in.
+- **`messageId`** *(string)*: The id of the message you want to get.
+- **`callback`** *(function, optional)*: The function to execute for the request's response. Default: -1.
 
 #### Example
 
@@ -167,9 +167,9 @@ Fetches multiple messages in the given Discord channel.
 
 #### **Parameters**
 
-- **`channelId`**: The id of the channel from which to fetch the messages.
+- **`channelId`** *(string)*: The id of the channel from which to fetch the messages.
 - **`limit`**: The number of messages to fetch (between 1 and 100). Default: 50.
-- **`callback`**: The function to execute for the request's response. Default: -1.
+- **`callback`** *(function, optional)*: The function to execute for the request's response. Default: -1.
 
 #### **Example**
 
@@ -199,8 +199,8 @@ Retrieves all pinned messages in the given Discord channel.
 
 #### **Parameters**
 
-- **`channelId`**: The id of the channel from which the pinned messages are being retrieved.
-- **`callback`**: The function to execute for the request's response. Default: -1.
+- **`channelId`** *(string)*: The id of the channel from which the pinned messages are being retrieved.
+- **`callback`** *(function, optional)*: The function to execute for the request's response. Default: -1.
 
 #### **Example**
 
@@ -229,9 +229,9 @@ Pins a specific message in the given Discord channel.
 
 #### **Parameters**
 
-- **`channelId`**: The id of the channel where the message is located.
-- **`messageId`**: The id of the message to pin.
-- **`callback`**: The function to execute for the request's response. Default: -1.
+- **`channelId`** *(string)*: The id of the channel where the message is located.
+- **`messageId`** *(string)*: The id of the message to pin.
+- **`callback`** *(function, optional)*: The function to execute for the request's response. Default: -1.
 
 #### **Example**
 
@@ -254,9 +254,9 @@ Unpins a specific message from the given Discord channel.
 
 #### **Parameters**
 
-- **`channelId`**: The id of the channel that the message is being unpinned from.
-- **`messageId`**: The id of the message to unpin.
-- **`callback`**: The function to execute for the request's response. Default: -1.
+- **`channelId`** *(string)*: The id of the channel that the message is being unpinned from.
+- **`messageId`** *(string)*: The id of the message to unpin.
+- **`callback`** *(function, optional)*: The function to execute for the request's response. Default: -1.
 
 #### **Example**
 
@@ -280,9 +280,9 @@ Crossposts a specific message from a News Channel to all following channels.
 
 #### **Parameters**
 
-- **`channelId`**: The id of the channel that the message is being crossposted from.
-- **`messageId`**: The id of the message to crosspost.
-- **`callback`**: The function to execute for the request's response. Default: -1.
+- **`channelId`** *(string)*: The id of the channel that the message is being crossposted from.
+- **`messageId`** *(string)*: The id of the message to crosspost.
+- **`callback`** *(function, optional)*: The function to execute for the request's response. Default: -1.
 
 #### **Example**
 
@@ -305,10 +305,10 @@ Adds a reaction to a specific message in the given Discord channel.
 
 #### **Parameters**
 
-- **`channelId`**: The id of the channel that contains the message.
-- **`messageId`**: The id of the message to add the reaction to.
+- **`channelId`** *(string)*: The id of the channel that contains the message.
+- **`messageId`** *(string)*: The id of the message to add the reaction to.
 - **`emoji`**: The emoji to use for the reaction.
-- **`callback`**: The function to execute for the request's response. Default: -1.
+- **`callback`** *(function, optional)*: The function to execute for the request's response. Default: -1.
 
 #### **Example**
 
@@ -332,10 +332,10 @@ Deletes a reaction from a specific message in the given Discord channel.
 
 #### **Parameters**
 
-- **`channelId`**: The id of the channel that contains the message.
-- **`messageId`**: The id of the message to remove the reaction from.
+- **`channelId`** *(string)*: The id of the channel that contains the message.
+- **`messageId`** *(string)*: The id of the message to remove the reaction from.
 - **`emoji`**: The emoji to remove.
-- **`callback`**: The function to execute for the request's response. Default: -1.
+- **`callback`** *(function, optional)*: The function to execute for the request's response. Default: -1.
 
 #### **Example**
 
@@ -361,9 +361,9 @@ Deletes all reactions from a specific message in the given Discord channel.
 
 #### **Parameters**
 
-- **`channelId`**: The id of the channel that contains the message.
-- **`messageId`**: The id of the message to remove all reactions from.
-- **`callback`**: The function to execute for the request's response. Default: -1.
+- **`channelId`** *(string)*: The id of the channel that contains the message.
+- **`messageId`** *(string)*: The id of the message to remove all reactions from.
+- **`callback`** *(function, optional)*: The function to execute for the request's response. Default: -1.
 
 #### **Example**
 
@@ -387,8 +387,8 @@ Retrieves a user object for the specified user ID.
 
 #### **Parameters**
 
-- **`userId`**: The id of the user you want to get.
-- **`callback`**: The function to execute for the request's response. Default: -1.
+- **`userId`** *(string)*: The id of the user you want to get.
+- **`callback`** *(function, optional)*: The function to execute for the request's response. Default: -1.
 
 #### **Example**
 
@@ -416,8 +416,8 @@ Opens a direct message channel with a specific user.
 
 #### **Parameters**
 
-- **`recipientId`**: The id of the user to open a direct message with.
-- **`callback`**: The function to execute for the request's response. Default: -1.
+- **`recipientId`** *(string)*: The id of the user to open a direct message with.
+- **`callback`** *(function, optional)*: The function to execute for the request's response. Default: -1.
 
 #### **Example**
 
@@ -445,9 +445,9 @@ Creates a new guild channel.
 
 #### **Parameters**
 
-- **`guildId`**: The id of the guild to create the channel in.
-- **`channelData`**: The data for the new channel, a struct for now.
-- **`callback`**: The function to execute for the request's response. Default: -1.
+- **`guildId`** *(string)*: The id of the guild to create the channel in.
+- **`channelData`** *(struct)*: The data for the new channel, a struct for now.
+- **`callback`** *(function, optional)*: The function to execute for the request's response. Default: -1.
 
 #### **Example**
 
@@ -479,8 +479,8 @@ Deletes a specific channel in the server.
 
 #### **Parameters**
 
-- **`channelId`**: The id of the channel you want to delete.
-- **`callback`**: The function to execute for the request's response. Default: -1.
+- **`channelId`** *(string)*: The id of the channel you want to delete.
+- **`callback`** *(function, optional)*: The function to execute for the request's response. Default: -1.
 
 #### **Example**
 
@@ -504,9 +504,9 @@ Registers a new command for a guild. Note that creating a command with the same 
 
 #### **Parameters**
 
-- **`guildId`** (string): The id of the guild where the command will be registered.
-- **`command`** (struct.discordGuildCommand): [discordGuildCommand](https://github.com/chesrowe/GMDiscord/wiki/Commands) Struct containing the command's name, description, and options.
-- **`callback`** (function): The function to execute for the request's response. Default: -1.
+- **`guildId`** *(string)*: The id of the guild where the command will be registered.
+- **`command`** *(struct.discordGuildCommand)*: [discordGuildCommand](https://github.com/chesrowe/GMDiscord/wiki/Commands) Struct containing the command's name, description, and options.
+- **`callback`** *(function, optional)*: The function to execute for the request's response. Default: -1.
 
 #### **Example**
 ```gml
