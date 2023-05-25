@@ -320,7 +320,7 @@ var _emoji = "😀";
 
 // Define the callback function to handle the response
 var _callback = function() {
-    show_debug_message("Message reaction created.);
+    show_debug_message("Message reaction created.");
 };
 
 // Call the method
