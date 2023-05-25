@@ -4,7 +4,7 @@
 <summary><a href="https://github.com/chesrowe/GMDiscord/wiki/discordBot()">discordBot()</a></summary>
 
 - Methods
-  - [`messageSend()`](https://github.com/chesrowe/GMDiscord/wiki/discordBot()#messagesendchannelid-content-callback-components-embeds-stickerids-files-tts)
+  - [`.messageSend()`](https://github.com/chesrowe/GMDiscord/wiki/discordBot()#messagesendchannelid-content-callback-components-embeds-stickerids-files-tts)
   - [`.messageEdit()`](https://github.com/chesrowe/GMDiscord/wiki/discordBot()#messageeditchannelid-messageid-content-callback-components-embeds-files)
   - [`.messageDelete()`](https://github.com/chesrowe/GMDiscord/wiki/discordBot()#messagedeletechannelid-messageid-callback)
   - [`.messageDeleteBulk()`](https://github.com/chesrowe/GMDiscord/wiki/discordBot()#messagedeletebulkchannelid-messageids-callback)
