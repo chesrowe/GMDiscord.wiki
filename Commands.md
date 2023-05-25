@@ -11,7 +11,6 @@ Read the offical docs about application commands [here](https://discord.com/deve
 Commands can be either global or tied to a guild(server).
 
 ## **Constructors**
----
 
 ### **`.discordGuildCommand(name, description, type, options, defaultMemberPermissions, [dmPermission], [defaultPermission], [nsfw])`**
 Constructs a new discordGuildCommand struct.
