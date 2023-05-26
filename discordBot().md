@@ -615,11 +615,9 @@ var _userId = "1234567890";
 
 // Define the callback function to handle the response
 // This callback will display the user's username and discriminator
-var _callback = function() {
-    var _requestResponse = async_load[? "result"]
-    var _responseData = json_parse(_requestResponse);
-    var _username = _responseData.username;
-    var _discriminator = _responseData.discriminator;
+var _callback = function(_response) {
+    var _username = _response.username;
+    var _discriminator = _response.discriminator;
     
     show_debug_message("User: " + _username + "#" + _discriminator);
 };
@@ -644,10 +642,8 @@ var _recipientId = "1234567890";
 
 // Define the callback function to handle the response
 // This callback will display the id of the DM channel
-var _callback = function() {
-    var _requestResponse = async_load[? "result"]
-    var _responseData = json_parse(_requestResponse);
-    var _channelId = _responseData.id;
+var _callback = function(_response) {
+    var _channelId = _response.id;
     
     show_debug_message("DM Channel ID: " + _channelId);
 };
@@ -678,10 +674,8 @@ var _channelData = {
 };
 
 // This callback will display the ID of the newly created channel
-var _callback = function() {
-    var _requestResponse = async_load[? "result"]
-    var _responseData = json_parse(_requestResponse);
-    var _channelId = _responseData.id;
+var _callback = function(_response) {
+    var _channelId = _response.id;
     
     show_debug_message("New Channel ID: " + _channelId);	
 };
@@ -753,8 +747,8 @@ var _guildId = "12344566778";
 var _testGuildCommand = new discordGuildCommand("ping", "Just a test.", DISCORD_COMMAND_TYPE.chatInput);
 
 // Callback that outputs the newly created command's id
-var _callback = function(){
-    show_message("Command created with id: " + string(_responseData.id));
+var _callback = function(_response){
+    show_message("Command created with id: " + string(_response.id));
 }
 
 myBot.guildCommandCreate(_guildId, _testGuildCommand, _callback);
@@ -799,8 +793,8 @@ var _guildId = "12344566778";
 var _CommandId = "132346763443";
 
 // Callback that outputs the newly created command's id
-var _callback = function(){
-    show_message("Command edited with id: " + string(_responseData.id));
+var _callback = function(_response){
+    show_message("Command edited with id: " + string(_response.id));
 }
 
 myBot.guildCommandEdit(_guildId, _commandId, _callback);
@@ -868,9 +862,8 @@ var _guildId = "1134213345";
 var _commandId = "1108924751705030726"
 
 // Callback will output the name of the given command
-var _callback = function(){
-    var _responseData = async_load[? "result"];
-	show_debug_message("Command name: " + string(_responseData.name));	
+var _callback = function(_response){
+	show_debug_message("Command name: " + string(_response.name));	
 }
 
 myBot.guildCommandGet(_guildId, _commandId, _callback);
@@ -954,12 +947,12 @@ var _guildId = "1234567890";
 var _userId = "9876543210";
 
 // Define the callback function to handle the response
-var _callback = function() {
-    var _banObject = discord_http_response_result();
+var _callback = function(_response) {
+    var _banStruct = _response;
     
     // Access the properties of the ban struct
-    var _banReason = _banObject.reason;
-    var _bannedBy = _banObject.user.username;
+    var _banReason = _banStruct.reason;
+    var _bannedBy = _banStruct.user.username;
     
     show_debug_message("Ban Reason: " + _banReason);
     show_debug_message("Banned By: " + _bannedBy);
@@ -1031,10 +1024,10 @@ myBot.guildMemberKick(_guildId, _userId, _reason, _callback);
 
 ### **`.guildMembersGet(guildId, [callback])`**
 
-Fetches the members of a server.
+Fetches the members of a guild(server).
 
 #### **Returns**
-Returns an array of [guild member structs](https://discord.com/developers/docs/resources/guild#guild-member-object) that are members of the guild.
+Returns an array of [*guild member objects*](https://discord.com/developers/docs/resources/guild#guild-member-object)(structs) that are members of the guild.
 
 #### **Parameters**
 
@@ -1049,13 +1042,10 @@ var _guildId = "1234567890";
 
 // Define the callback function to handle the response
 // This will output all of the members of a guild(server)
-var _callback = function() {
-    var _requestResponse = async_load[? "result"]
-    var _responseData = json_parse(_requestResponse);
-    
-    // Process the member data
-    for (var i = 0; i < array_length(_responseData); i++) {
-        var _member = _responseData[i];
+var _callback = function(_response) {
+    // Ouput the members of the guild(server)
+    for (var i = 0; i < array_length(_response); i++) {
+        var _member = _response[i];
         var _memberId = _member.user.id;
         var _memberName = _member.user.username;
         
@@ -1086,13 +1076,11 @@ Returns an array of [guild channel structs](https://discord.com/developers/docs/
 var _guildId = "1234567890";
 
 // Define the callback function to handle the response
-var _callback = function() {
-    var _requestResponse = async_load[? "result"]
-    var _responseData = json_parse(_requestResponse);
-    
+// Output all of the channels within a guild(server) 
+var _callback = function(_response) {  
     // Process the channel data
-    for (var i = 0; i < array_length(_responseData); i++) {
-        var _channel = _responseData[i];
+    for (var i = 0; i < array_length(_response); i++) {
+        var _channel = _response[i];
         var _channelId = _channel.id;
         var _channelName = _channel.name;
         
@@ -1136,7 +1124,7 @@ Sends a response to the given Discord interaction.
 
 - **`interactionId`** *(string)*: The ID of the interaction you are responding to.
 - **`interactionToken`** *(string)*: The token of the interaction you are responding to.
-- **`callbackType`** *(real)*: The type of callback. Use the enum DISCORD_INTERATION_CALLBACK_TYPE.
+- **`callbackType`** *(enum.DISCORD_INTERATION_CALLBACK_TYPE)*: The type of callback. Use the enum DISCORD_INTERATION_CALLBACK_TYPE.
 - **`content`** *(string, optional)*: The message you want to send (up to 2000 characters). Default: -1.
 - **`callback`** *(function, optional)*: The function to execute for the request's response. Default: -1.
 - **`components`** *(array, optional)*: Array of message component structs to include with the message. Default: -1.
@@ -1150,7 +1138,7 @@ Sends a response to the given Discord interaction.
 var _interactionId = "1234567890";
 var _interactionToken = "abcdefg1234567890";
 
-// Define the callback type (e.g., DISCORD_INTERATION_CALLBACK_TYPE.ChannelMessageWithSource)
+// Define the callback type 
 var _callbackType = DISCORD_INTERATION_CALLBACK_TYPE.ChannelMessageWithSource;
 
 // Define the content of the response
