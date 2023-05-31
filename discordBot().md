@@ -459,7 +459,7 @@ var _messageId = "0987654321";
 
 // Define the callback function to handle the response
 var _callback = function() {
-    show_debug_message("Message pinned.);
+    show_debug_message("Message pinned.");
 };
 
 // Call the method
