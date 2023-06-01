@@ -115,12 +115,46 @@ Returns a [*message object*](https://discord.com/developers/docs/resources/chann
 
 - **Message with embeds**
     ```gml
+    // Define the callback function to handle the response
+    var _callback = function() {
+        show_debug_message("Message with an embed sent!");
+    };
 
+    // Define the properties of the embed
+    var _footer = new discordMessageEmbedFooter("Footer text", "https://i.imgur.com/ISsTwbU.png");
+    var _image = new discordMessageEmbedImage("https://i.imgur.com/ISsTwbU.png", "https://i.imgur.com/ISsTwbU.png", 512, 512);
+    var _thumbnail = new discordMessageEmbedThumbnail("https://i.imgur.com/ISsTwbU.png", "https://i.imgur.com/ISsTwbU.png", 256, 256);
+    var _video = new discordMessageEmbedVideo("https://i.imgur.com/RsSW8Ej.mp4", 512, 512);
+    var _provider = new discordMessageEmbedProvider("Provider", "https://www.google.com");
+    var _author = new discordMessageEmbedAuthor("AutherName", "https://www.google.com", "https://i.imgur.com/ISsTwbU.png");
+    var _field1 = new discordMessageEmbedField("Field 1", "field 1 value", true);
+    var _field2 = new discordMessageEmbedField("Field 2", "field 2 value", true);
+    var _embed = new discordMessageEmbed("This is a title", "rich", "This is a description", "https://www.google.com", "", $ffffff, _footer, _image, _thumbnail, _video, _provider, _author, [_field1, _field2]);
+
+    // Call the method
+    myBot.messageSend(_channelId, "", _callback, -1, [_embed]);
     ```
+    **Result:**
+
+    ![embed example](https://i.imgur.com/sJwfdPl.png)
 - **Message with attachments**
     ```gml
+    var _channelId = "1113607940977463387"
 
+    // Define the callback function to handle the response
+    var _callback = function() {
+        show_debug_message("Message with an attachment sent!");
+    };
+
+    var _fileAttachment = new discordFileAttachment("C:/Users/madma/OneDrive/Desktop/Cockroach-05-1802025153.jpg", "cockroach.jpg", "A cockroach");
+
+
+    // Call the method
+    myBot.messageSend(_channelId, "Attachments", _callback, -1, -1, -1, [_fileAttachment]);
     ```
+    **Result:**
+
+    ![example attachment](https://i.imgur.com/KSx7AKR.png)
 
 ### **`.messageEdit(channelId, messageId, [content], [callback], [components], [embeds], [attachments], [files])`**
 
